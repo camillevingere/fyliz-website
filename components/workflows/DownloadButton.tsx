@@ -4,6 +4,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { track } from "@/lib/brevo/brevo.action";
 import { EventName, identify } from "@/lib/brevo/utils";
+import { identifyVisitor, SAVED_EMAIL_KEY } from "@/lib/posthog/identify";
 import { createCouponN8nWorkflow } from "@/lib/stripe/stripe.action";
 import { useEffect, useState } from "react";
 
@@ -21,7 +22,7 @@ interface DownloadButtonProps {
   workflowSlug: string;
 }
 
-const EMAIL_STORAGE_KEY = "n8n-workflow-email";
+const EMAIL_STORAGE_KEY = SAVED_EMAIL_KEY;
 const NAME_STORAGE_KEY = "n8n-workflow-name";
 
 export default function DownloadButton({
@@ -72,6 +73,7 @@ export default function DownloadButton({
 
     setIsLoading(true);
     setError("");
+    identifyVisitor(email);
 
     try {
       // Check if email and name are already in localStorage (form already submitted)
